@@ -159,49 +159,66 @@ export default function LastcloudScene({ pausedRef }: { pausedRef?: { current: b
     cubes.instanceMatrix.needsUpdate = true;
     group.add(cubes);
 
-    // ---- OMNI (section 2) morph target: glass ring + gradient waveform ----
+    // ---- OMNI (section 2) morph target: glowing gradient shader orb ----
     const omniGroup = new THREE.Group();
     omniGroup.visible = false;
     group.add(omniGroup);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(88, 12, 28, 140), material);
-    omniGroup.add(ring);
 
-    const WSEG = 110, WHALF = 66;
-    const cA = new THREE.Color("#2dd4bf"), cB = new THREE.Color("#a78bfa");
-    const waveDefs = [
-      { amp: 20, freq: 1.8, phase: 0.0, speed: 1.8 },
-      { amp: 14, freq: 2.6, phase: 1.3, speed: -2.2 },
-      { amp: 9, freq: 3.4, phase: 2.6, speed: 2.6 },
-    ];
-    const waves = waveDefs.map((d) => {
-      const g = new THREE.BufferGeometry();
-      const pos = new Float32Array((WSEG + 1) * 3);
-      const col = new Float32Array((WSEG + 1) * 3);
-      const tmp = new THREE.Color();
-      for (let i = 0; i <= WSEG; i++) {
-        tmp.copy(cA).lerp(cB, i / WSEG);
-        col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
-      }
-      g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      g.setAttribute("color", new THREE.BufferAttribute(col, 3));
-      const line = new THREE.Line(g, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0 }));
-      omniGroup.add(line);
-      return { g, line, d };
-    });
-    const updateWaves = (t: number, op: number) => {
-      for (const { g, line, d } of waves) {
-        (line.material as THREE.LineBasicMaterial).opacity = op;
-        const p = g.attributes.position.array as Float32Array;
-        for (let i = 0; i <= WSEG; i++) {
-          const u = i / WSEG;
-          const env = Math.sin(u * Math.PI);
-          p[i * 3] = -WHALF + 2 * WHALF * u;
-          p[i * 3 + 1] = Math.sin(u * Math.PI * 2 * d.freq + t * d.speed + d.phase) * d.amp * env;
-          p[i * 3 + 2] = 2;
-        }
-        g.attributes.position.needsUpdate = true;
-      }
+    const orbUniforms = {
+      iTime: { value: 0 },
+      hue: { value: 0 },
+      rot: { value: 0 },
+      noiseScale: { value: 0.65 },
+      innerRadius: { value: 0.1 },
+      opacity: { value: 1 },
     };
+    const orbVert = /* glsl */ `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+    `;
+    const orbFrag = /* glsl */ `
+      precision highp float;
+      uniform float iTime; uniform float hue; uniform float rot;
+      uniform float noiseScale; uniform float innerRadius; uniform float opacity;
+      varying vec2 vUv;
+      vec3 rgb2yiq(vec3 c){ return vec3(dot(c,vec3(0.299,0.587,0.114)),dot(c,vec3(0.596,-0.274,-0.322)),dot(c,vec3(0.211,-0.523,0.312))); }
+      vec3 yiq2rgb(vec3 c){ return vec3(c.x+0.956*c.y+0.621*c.z, c.x-0.272*c.y-0.647*c.z, c.x-1.106*c.y+1.703*c.z); }
+      vec3 adjustHue(vec3 color, float hueDeg){ float r=radians(hueDeg); vec3 y=rgb2yiq(color); float ca=cos(r),sa=sin(r); y.yz=vec2(y.y*ca-y.z*sa,y.y*sa+y.z*ca); return yiq2rgb(y); }
+      vec3 hash33(vec3 p3){ p3=fract(p3*vec3(0.1031,0.11369,0.13787)); p3+=dot(p3,p3.yxz+19.19); return -1.0+2.0*fract(vec3(p3.x+p3.y,p3.x+p3.z,p3.y+p3.z)*p3.zyx); }
+      float snoise3(vec3 p){ const float K1=0.333333333; const float K2=0.166666667; vec3 i=floor(p+(p.x+p.y+p.z)*K1); vec3 d0=p-(i-(i.x+i.y+i.z)*K2); vec3 e=step(vec3(0.0),d0-d0.yzx); vec3 i1=e*(1.0-e.zxy); vec3 i2=1.0-e.zxy*(1.0-e); vec3 d1=d0-(i1-K2); vec3 d2=d0-(i2-K1); vec3 d3=d0-0.5; vec4 h=max(0.6-vec4(dot(d0,d0),dot(d1,d1),dot(d2,d2),dot(d3,d3)),0.0); vec4 n=h*h*h*h*vec4(dot(d0,hash33(i)),dot(d1,hash33(i+i1)),dot(d2,hash33(i+i2)),dot(d3,hash33(i+1.0))); return dot(vec4(31.316),n); }
+      vec4 extractAlpha(vec3 c){ float a=max(max(c.r,c.g),c.b); return vec4(c.rgb/(a+1e-5),a); }
+      const vec3 baseColor0=vec3(0.239,0.353,1.0); const vec3 baseColor1=vec3(0.616,0.0,1.0);
+      const vec3 baseColor2=vec3(1.0,0.373,0.122); const vec3 baseColor3=vec3(0.0,0.0,0.0);
+      float light1(float in_,float at,float d){ return in_/(1.0+d*at); }
+      float light2(float in_,float at,float d){ return in_/(1.0+d*d*at); }
+      vec4 draw(vec2 uv){
+        vec3 c0=adjustHue(baseColor0,hue); vec3 c1=adjustHue(baseColor1,hue); vec3 c2=adjustHue(baseColor2,hue); vec3 c3=adjustHue(baseColor3,hue);
+        float len=length(uv); float invLen=len>0.0?1.0/len:0.0;
+        float pulse=sin(iTime*1.5)*0.02;
+        float n0=snoise3(vec3(uv*noiseScale,iTime*0.5))*0.5+0.5;
+        float r0=mix(mix(innerRadius+pulse,1.0,0.4),mix(innerRadius+pulse,1.0,0.6),n0);
+        float d0=distance(uv,(r0*invLen)*uv); float v0=light1(1.0,10.0,d0); v0*=smoothstep(r0*1.05,r0,len);
+        float cl=cos(atan(uv.y,uv.x)+iTime*2.0)*0.5+0.5;
+        float a=iTime*-1.0; vec2 pos=vec2(cos(a),sin(a))*r0; float d=distance(uv,pos); float v1=light2(1.5,5.0,d); v1*=light1(1.0,50.0,d0);
+        float v2=smoothstep(1.0,mix(innerRadius,1.0,n0*0.5),len); float v3=smoothstep(innerRadius,mix(innerRadius,1.0,0.5),len);
+        vec3 col=mix(c1,c2,cl); col=mix(col,c0,n0); col=mix(c3,col,v0); col=(col+v1)*v2*v3; col=clamp(col,0.0,1.0);
+        return extractAlpha(col);
+      }
+      void main(){
+        vec2 uv=(vUv-0.5)*2.0;
+        float s=sin(rot),c=cos(rot); uv=vec2(c*uv.x-s*uv.y,s*uv.x+c*uv.y);
+        vec4 col=draw(uv);
+        gl_FragColor=vec4(col.rgb*col.a, col.a*opacity);
+      }
+    `;
+    const orb = new THREE.Mesh(
+      new THREE.PlaneGeometry(260, 260),
+      new THREE.ShaderMaterial({
+        uniforms: orbUniforms, vertexShader: orbVert, fragmentShader: orbFrag,
+        transparent: true, depthWrite: false,
+      })
+    );
+    omniGroup.add(orb);
 
     // ---- YouTube (section 4) morph target: red glass badge + white play triangle ----
     const roundedRectShape = (w: number, h: number, r: number) => {
@@ -315,7 +332,14 @@ export default function LastcloudScene({ pausedRef }: { pausedRef?: { current: b
       omniGroup.visible = inOmni && mO > 0.002;
       if (omniGroup.visible) {
         omniGroup.scale.setScalar(Math.max(0.001, mO));
-        updateWaves(t, mO);
+        orbUniforms.iTime.value = t;
+        orbUniforms.rot.value = t * 0.3;
+        orbUniforms.opacity.value = mO;
+        // face the camera with the logo's natural tilt (flat orb needs to face front)
+        const tiltO = new THREE.Quaternion().setFromEuler(
+          new THREE.Euler(0.12 + Math.sin(t * 0.4) * 0.03, -0.28 + Math.cos(t * 0.3) * 0.04, 0)
+        );
+        omniGroup.quaternion.copy(group.quaternion).invert().multiply(tiltO);
       }
 
       // section-4 pin: morph logo into a YouTube icon (badge faces the camera)
