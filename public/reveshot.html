@@ -78,6 +78,9 @@ img{display:block;max-width:100%}
 @media(min-width:900px){.cols{grid-template-columns:.9fr 1.1fr}.hero__foot{grid-template-columns:1fr auto}.meta{grid-template-columns:repeat(4,auto)}.work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sym{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:560px){.rows li{grid-template-columns:1fr;gap:.2rem}.stats{grid-template-columns:1fr;gap:1.6rem}.topbar nav{gap:1rem}.channel{flex-wrap:wrap}.channel small{text-align:left}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Reveshot: 섹션 내용을 사이트 .wrap과 동일하게 가둠 (좌우여백·최대폭 통일) */
+.hero,.section{padding-inline:var(--pad)}
+.hero>*,.section>*{max-width:var(--maxw);margin-inline:auto}
 /* Reveshot 상세 본문 전용 (rs- 접두사, 사이트 공용 클래스와 충돌 없음) */
 .rs-body{color:var(--muted);font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.75;margin-top:1.6rem;max-width:56ch}
 .rs-gap{margin-top:clamp(3rem,6vw,5rem)}
