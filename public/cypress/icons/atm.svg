@@ -1,0 +1,16 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.8262 11.6309V26.458C22.8262 27.0284 22.3643 27.4912 21.7939 27.4912H10.2988C9.72846 27.4912 9.26562 27.0284 9.26562 26.458V11.6309H22.8262Z" fill="white" stroke="black"/>
+<path d="M11.0664 19.8564H14.8983" stroke="#111111" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.1973 19.8564H17.5805" stroke="#111111" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.7285 19.8564H19.1117" stroke="#111111" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.2617 19.8564H20.6449" stroke="#111111" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.1973 21.3887H17.5805" stroke="#111111" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.7285 21.3887H19.1117" stroke="#111111" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.2617 21.3887H20.6449" stroke="#111111" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.1973 22.9219H17.5805" stroke="#111111" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.7285 22.9219H19.1117" stroke="#111111" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.2617 22.9219H20.6449" stroke="#111111" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.3176 13.4307H11.778C11.385 13.4307 11.0664 13.6365 11.0664 13.8905V17.5691C11.0664 17.823 11.385 18.0289 11.778 18.0289H20.3176C20.7106 18.0289 21.0292 17.823 21.0292 17.5691V13.8905C21.0292 13.6365 20.7106 13.4307 20.3176 13.4307Z" stroke="#111111" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="8.5" y="5.5" width="15.0938" height="5.89732" rx="1.03274" fill="white" stroke="black"/>
+<path d="M11.7897 9.5332H11.1459L12.1434 6.65581H12.9105L13.9041 9.5332H13.2642L13.0496 8.86949H12.0083L11.7897 9.5332ZM12.1593 8.4045H12.8986L12.5369 7.30362H12.517L12.1593 8.4045ZM14.1719 7.14862V6.65581H16.5287V7.14862H15.6464V9.5332H15.0542V7.14862H14.1719ZM17.3053 6.65581H18.0445L18.8433 8.60719H18.8751L19.6739 6.65581H20.4132V9.5332H19.8329V7.64938H19.8091L19.0579 9.52128H18.6605L17.9094 7.64144H17.8855V9.5332H17.3053V6.65581Z" fill="black"/>
+</svg>

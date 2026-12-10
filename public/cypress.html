@@ -1,0 +1,243 @@
+<title>CypressADS Case Study</title>
+<meta name="claude:search" content="lastcloud 포트폴리오 사이트 스타일의 CypressADS 프로젝트 상세 페이지. 이상거래탐지(FDS) 솔루션의 SaaS 웹 비주얼, 타임라인 분석 화면 리디자인, 다크·라이트 컬러 토큰 44개와 카테고리 컬러 20색, 채널·국기·No Data 아이콘 시스템을 보여준다. 검은 배경의 다크 미니멀 케이스 스터디.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE lastcloud 사이트와 동일한 다크 미니멀 에디토리얼 (ASFA 상세 페이지와 같은 틀, 헤더·푸터는 사이트 것 사용)
+   IDEA WORK 카드에서 열리는 케이스 스터디. 홈과 같은 토큰·클래스
+   PICTURE 디지털 지구본 히어로 + 실제 컬러 토큰으로 그린 타임라인 박스
+   COLOUR --bg #0b0b0c, --fg #f3f1ea, --muted #8d8b86, --line #f3f1ea1f. 색은 이미지와 토큰 스와치에만
+   TYPE Pretendard 600/200 (미리보기는 Noto Sans KR 대체)
+   LAYOUT 히어로 → 번호 섹션 → 0.9/1.1 컬럼 → 3:4 그리드 → 스와치 그리드 */
+:root{--bg:#0b0b0c;--fg:#f3f1ea;--muted:#8d8b86;--line:#f3f1ea1f;--card:#141416;--maxw:1360px;--pad:max(clamp(1.25rem,5vw,5rem),env(safe-area-inset-left,0px));color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",ui-sans-serif,system-ui,"Apple SD Gothic Neo",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.hero{position:relative;isolation:isolate;padding-block:10rem 3rem}
+.hero::before{content:"";position:absolute;z-index:-1;inset:-15% 0 0;background:radial-gradient(50% 50% at 25% 18%,rgba(0,195,240,.14),transparent 68%),radial-gradient(45% 48% at 82% 26%,rgba(45,120,195,.14),transparent 70%);filter:blur(20px);pointer-events:none}
+.kicker{font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:2.2rem}
+.hero__title{font-size:clamp(3.2rem,13vw,13rem);font-weight:600;line-height:.92;letter-spacing:-.045em}
+.thin{color:var(--muted);font-weight:200}
+.hero__foot{display:grid;grid-template-columns:1fr;gap:2rem;margin-top:4rem;align-items:end}
+.lede-sm{max-width:44ch;color:var(--muted);font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.65}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2rem;font-size:.95rem}
+.meta dt{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.bleed{margin-top:3rem;aspect-ratio:16/8;overflow:hidden;background:var(--card)}
+.bleed img{width:100%;height:100%;object-fit:cover}
+.section{border-top:1px solid var(--line);padding-block:clamp(4rem,9vw,9rem)}
+.section__head{display:grid;gap:1rem;margin-bottom:clamp(2.5rem,6vw,5rem)}
+.section__num{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.section__title{font-size:clamp(2.2rem,6vw,5rem);font-weight:600;line-height:1.02;letter-spacing:-.03em}
+.cols{display:grid;grid-template-columns:1fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.label{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:clamp(1.5rem,3vw,2.4rem);font-weight:500;line-height:1.28;letter-spacing:-.02em}
+.muted{color:var(--muted)}
+.body{color:var(--muted);font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.75;margin-top:1.6rem;max-width:56ch}
+.rows{border-top:1px solid var(--line);margin-top:2rem}
+.rows li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1rem;padding-block:1.1rem;border-bottom:1px solid var(--line)}
+.rows b{font-weight:500;font-size:1.1rem}
+.rows span{color:var(--muted)}
+.panel{background:var(--card);overflow:hidden}
+.panel img{width:100%}
+.cap{display:flex;justify-content:space-between;gap:1rem;padding-top:.9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.gap{margin-top:clamp(.5rem,2vw,1.4rem)}
+.gap-lg{margin-top:clamp(3rem,6vw,5rem)}
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.5rem,2vw,1.4rem)}
+.work-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.work-item{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--card)}
+.work-item.wide{aspect-ratio:16/9}
+.work-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.work-item:hover img{transform:scale(1.05)}
+.work-item__meta{position:absolute;inset:auto 0 0;z-index:1;display:flex;justify-content:space-between;gap:1rem;padding:1rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.work-item__meta .cat{color:var(--muted)}
+.channel{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-block:1.2rem;border-bottom:1px solid var(--line);font-size:clamp(1.8rem,4vw,3.2rem);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.channel small{font-size:clamp(.85rem,1.2vw,1rem);font-weight:400;letter-spacing:0;color:var(--muted);text-align:right}
+.duo{display:grid;grid-template-columns:1fr;gap:clamp(.5rem,2vw,1.4rem)}
+.tokens{display:grid;grid-template-columns:1fr;gap:clamp(1.5rem,3vw,2.5rem)}
+.tok h3{font-size:.8rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.sw div{aspect-ratio:1.4;padding:.7rem;display:flex;flex-direction:column;justify-content:flex-end;font-size:.72rem;line-height:1.35}
+.sw b{font-weight:500;font-size:.78rem}
+.cat20{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.cat20 div{aspect-ratio:1.5;padding:.6rem .7rem;display:flex;flex-direction:column;justify-content:space-between;color:#fff;font-size:.72rem;line-height:1.3}
+.cat20 i{font-style:normal;opacity:.7;letter-spacing:.08em}
+.tl{display:grid;gap:6px;padding:clamp(1rem,2.5vw,1.6rem)}
+.tl .row{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:.8rem;align-items:center;font-size:.85rem}
+.tl time{color:var(--t2);font-variant-numeric:tabular-nums}
+.tl .box{white-space:nowrap;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) var(--a),var(--s));color:var(--t1);padding:.6rem .8rem;border-radius:4px;display:flex;justify-content:space-between;gap:.6rem}
+.tl .box span:last-child{color:var(--t2);white-space:nowrap}
+.tl.dark{--s:#152830;--t1:#E8EDEF;--t2:#8FA8B0;--a:20%;background:#0A1A1F}
+.tl.light{--s:#FFFFFF;--t1:#0F1E26;--t2:#5A7080;--a:10%;background:#F5F6F7}
+.flags{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.4rem,1vw,.7rem)}
+.flags figure{background:var(--card);aspect-ratio:1.4;display:grid;place-items:center}
+.flags img{width:44%;border-radius:3px}
+.icons{display:flex;flex-wrap:wrap;gap:clamp(.5rem,1.5vw,1rem);margin-top:2rem}
+.icons figure{display:grid;justify-items:center;gap:.6rem;font-size:.75rem;color:var(--muted)}
+.icons span{width:64px;height:64px;border-radius:50%;background:#f3f1ea;display:grid;place-items:center}
+.icons img{width:34px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+.stats b{display:block;font-size:clamp(2.4rem,6vw,5rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+.stats small{display:block;margin-top:.8rem;font-size:.8rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.linkbtn{display:inline-flex;align-items:center;gap:.7rem;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:1px solid var(--line);font-size:1.05rem;font-weight:500;transition:gap .25s,border-color .25s}
+.linkbtn:hover{gap:1.1rem;border-color:var(--fg)}
+@media(min-width:900px){.cols{grid-template-columns:.9fr 1.1fr}.hero__foot{grid-template-columns:1fr auto}.meta{grid-template-columns:repeat(4,auto)}.duo,.tokens{grid-template-columns:1fr 1fr}.flags{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@media(max-width:560px){.rows li{grid-template-columns:1fr;gap:.2rem}.stats{grid-template-columns:1fr;gap:1.6rem}.channel{flex-wrap:wrap}.channel small{text-align:left}.work-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.work-grid.three .work-item:last-child{grid-column:span 2;aspect-ratio:16/10}.cat20{grid-template-columns:repeat(4,minmax(0,1fr))}.work-grid:not(.three){grid-template-columns:1fr}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.topbar{position:fixed;inset:0 0 auto;z-index:50;mix-blend-mode:difference;display:flex;justify-content:space-between;align-items:center;padding:calc(1.5rem + env(safe-area-inset-top,0px)) var(--pad) 1.5rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.topbar b{font-size:1rem;font-weight:600;letter-spacing:.02em;text-transform:none;display:flex;align-items:center;gap:.5rem}
+.topbar nav{display:flex;gap:1.6rem}
+.topbar nav a{opacity:.75;transition:opacity .2s}
+.topbar nav a:hover{opacity:1}
+.footer{border-top:1px solid var(--line);padding-block:clamp(4rem,9vw,8rem) calc(3rem + env(safe-area-inset-bottom,0px))}
+.footer__big{font-size:clamp(2.4rem,8vw,6rem);font-weight:600;line-height:1;letter-spacing:-.03em;margin-bottom:2.5rem}
+.footer__row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2rem}
+.footer__links{display:flex;gap:1.6rem;color:var(--muted);font-size:.95rem}
+.footer__links a:hover{color:var(--fg)}
+.footer__copy{color:var(--muted);font-size:.78rem;letter-spacing:.05em}
+</style>
+
+<header class="topbar">
+  <a href="/" aria-label="lastcloud home"><b><img src="/logo.svg" alt="" aria-hidden="true" style="height:15px;width:auto">lastcloud</b></a>
+  <nav><a href="/#omni">OMNI</a><a href="/#work">Work</a><a href="/#contact">Contact</a></nav>
+</header>
+
+<section class="hero wrap">
+  <p class="kicker">UX/UI · Design System — 2025–26</p>
+  <h1 class="hero__title">Cypress<br><span class="thin">ADS</span></h1>
+  <div class="hero__foot">
+    <p class="lede-sm">AI 빅데이터 기반 이상거래탐지(FDS) 솔루션. 클라우드 SaaS 웹의 비주얼부터 관제 화면의 타임라인 분석, 컬러와 아이콘 시스템까지 디자인했습니다.</p>
+    <dl class="meta">
+      <div><dt>Client</dt><dd>㈜나무플래닛</dd></div>
+      <div><dt>Year</dt><dd>2025.09 – 2026.04</dd></div>
+      <div><dt>Role</dt><dd>UI · Visual Design</dd></div>
+      <div><dt>Scope</dt><dd>Web, Product UI, System</dd></div>
+    </dl>
+  </div>
+  <div class="bleed"><img src="cypress/hero.jpg" alt="데이터 그래프에 둘러싸인 푸른 디지털 지구본"></div>
+</section>
+
+<section class="section"><div class="wrap">
+  <div class="section__head"><span class="section__num">01 — Overview</span></div>
+  <div class="cols">
+    <span class="label">Challenge</span>
+    <div>
+      <p class="lede">수상한 거래를,<br><span class="muted">한눈에 읽히게.</span></p>
+      <p class="body">보이스피싱과 부정결제를 실시간으로 잡아내는 금융 보안 솔루션입니다. 화면에는 수십 종의 거래와 채널, 국가, 디바이스 정보가 한꺼번에 쌓입니다. 운영자가 그 속에서 이상 징후를 바로 찾을 수 있도록 정보의 위계와 색, 아이콘의 규칙을 처음부터 다시 세웠습니다.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section__head"><span class="section__num">02 — SaaS Web</span><h2 class="section__title">Going Cloud</h2></div>
+  <div class="cols">
+    <div>
+      <p class="lede">설치 없이 바로 쓰는 FDS,<br><span class="muted">클라우드 버전의 첫인상.</span></p>
+      <p class="body">구축형 제품을 구독형 SaaS로 내놓으며 제품 소개 웹과 콘솔의 구성을 잡았습니다. 기능 설명은 노트북 목업 위에 실제 관리 화면을 올려 보여주고, 보안과 클라우드는 3D 오브젝트로 표현했습니다.</p>
+    </div>
+    <div>
+      <div class="channel">Product <small>개요 · 특장점 · 플랜</small></div>
+      <div class="channel">Support <small>FAQ · Q&amp;A · 자료실</small></div>
+      <div class="channel">Company <small>회사소개 · 도입사례</small></div>
+      <div class="channel">Console <small>프로젝트 · API Key · 결제</small></div>
+    </div>
+  </div>
+  <div class="work-grid three gap-lg">
+    <div class="work-item"><img src="cypress/laptop.jpg" alt="RULE 화면이 떠 있는 노트북 목업" loading="lazy"><div class="work-item__meta"><span>Rule Engine</span><span class="cat">Mockup</span></div></div>
+    <div class="work-item"><img src="cypress/lock.jpg" alt="푸른 유리 질감의 3D 자물쇠" loading="lazy"><div class="work-item__meta"><span>Security</span><span class="cat">3D</span></div></div>
+    <div class="work-item"><img src="cypress/cloud.jpg" alt="푸른 3D 구름 오브젝트" loading="lazy"><div class="work-item__meta"><span>Cloud</span><span class="cat">3D</span></div></div>
+  </div>
+  <div class="work-grid gap">
+    <div class="work-item wide"><img src="cypress/web-interface.jpg" alt="콘크리트 받침 위 노트북과 실시간 시뮬레이션 Interface 문구" loading="lazy"><div class="work-item__meta"><span>Simulation · Interface</span><span class="cat">Web</span></div></div>
+    <div class="work-item wide"><img src="cypress/web-editor.jpg" alt="네이비 배경의 노트북과 실시간 시뮬레이션 Rule 문구" loading="lazy"><div class="work-item__meta"><span>Simulation · Rule</span><span class="cat">Web</span></div></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section__head"><span class="section__num">03 — Product UI</span><h2 class="section__title">Timeline<br><span class="thin">Analysis</span></h2></div>
+  <div class="cols">
+    <div>
+      <p class="lede">고객 한 명의 거래 흐름을<br><span class="muted">시간 순서로 잇는다.</span></p>
+      <p class="body">여러 고객의 거래를 열 단위로 나란히 놓고, 같은 디바이스에서 일어난 거래끼리 선으로 연결합니다. 라이트와 다크 두 가지 테마로 설계했습니다.</p>
+    </div>
+    <ul class="rows">
+      <li><b>고정 / 변동 영역</b><span>기준 고객은 왼쪽에 고정, 비교 대상은 옆으로 흐르게</span></li>
+      <li><b>정보 위계</b><span>거래 유형은 필수, 금액은 톤을 낮춘 부가 정보로</span></li>
+      <li><b>아이콘 순서</b><span>채널 · 국가 · 디바이스를 한쪽에 모아 정렬</span></li>
+      <li><b>연결선</b><span>디바이스 아이콘에서 시작해 가장 가까운 같은 디바이스로</span></li>
+      <li><b>선택 상태</b><span>그림자 대신 라인으로 또렷하게</span></li>
+    </ul>
+  </div>
+  <figure class="gap-lg"><div class="panel"><img src="cypress/tl-light.jpg" alt="라이트 테마 타임라인 분석 화면" loading="lazy"></div><figcaption class="cap"><span>Light</span><span>타임라인 분석 최종안</span></figcaption></figure>
+  <figure class="gap"><div class="panel"><img src="cypress/tl-dark.jpg" alt="다크 테마 타임라인 분석 화면" loading="lazy"></div><figcaption class="cap"><span>Dark</span><span>다크 테마 시안</span></figcaption></figure>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section__head"><span class="section__num">04 — Color</span><h2 class="section__title">44 Tokens</h2></div>
+  <div class="tokens">
+    <div class="tok"><h3>Dark · 12</h3><div class="sw" id="swD"></div></div>
+    <div class="tok"><h3>Light · 12</h3><div class="sw" id="swL"></div></div>
+  </div>
+  <div class="tok gap-lg"><h3>Category · 20</h3><div class="cat20" id="cat"></div></div>
+  <div class="cols gap-lg">
+    <div>
+      <p class="lede">세로 바 3px,<br><span class="muted">배경은 같은 색의 틴트.</span></p>
+      <p class="body">거래 종류마다 고유 색을 주고, 이웃한 색끼리는 색상 차이를 18° 이상 벌려 구분되게 했습니다. 배경 틴트는 다크에서 20%, 라이트에서 10%로 같은 색이 두 테마에서 같은 무게로 보이게 맞췄습니다.</p>
+    </div>
+    <div class="duo" style="grid-template-columns:1fr"><div class="tl dark" id="tlD"></div><div class="tl light" id="tlL"></div></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section__head"><span class="section__num">05 — Icons</span><h2 class="section__title">Small Signals</h2></div>
+  <div class="cols">
+    <div>
+      <p class="lede">거래가 어디서 왔는지,<br><span class="muted">아이콘 하나로.</span></p>
+      <p class="body">금융거래 채널 아이콘을 다크 28px · 화이트 32px 두 세트로 만들고, 기본 · 호버 · 눌림 · 비활성 네 가지 상태를 붙였습니다. 국가 정보는 32×24px 국기 아이콘으로 통일했습니다.</p>
+      <div class="icons" id="ic"></div>
+    </div>
+    <figure><div class="panel" style="background:#fff"><img src="cypress/channel.jpg" alt="통합단말, PC, 모바일, ATM 등 금융거래 채널 아이콘과 알림 배지 상태" loading="lazy"></div><figcaption class="cap"><span>Channel</span><span>9종 · 알림 배지 상태</span></figcaption></figure>
+  </div>
+  <div class="flags gap-lg" id="fl"></div>
+  <figcaption class="cap"><span>Flags</span><span>전체 271개 중 일부</span></figcaption>
+  <figure class="gap-lg"><div class="panel"><img src="cypress/nodata-set.jpg" alt="검색 결과가 없을 때 쓰는 No Data 아이콘 20종 시안" loading="lazy"></div><figcaption class="cap"><span>Empty State</span><span>No Data 아이콘 20종 시안</span></figcaption></figure>
+  <div class="stats gap-lg">
+    <div><b>271</b><small>Flag Icons</small></div>
+    <div><b>44</b><small>Color Tokens</small></div>
+    <div><b>4</b><small>Icon States</small></div>
+  </div>
+  <a class="linkbtn" href="/asfa.html">Next Project <span>→</span></a>
+</div></section>
+
+<footer class="footer wrap" id="contact">
+  <h2 class="footer__big">Let's build<br>what's next.</h2>
+  <div class="footer__row">
+    <div class="footer__links"><a href="/#work">← All Work</a><a href="mailto:jhy0219@gmail.com">Email</a><a href="https://www.instagram.com/lastcloud_official/" target="_blank" rel="noreferrer">Instagram</a></div>
+    <p class="footer__copy">© 2026 lastcloud</p>
+  </div>
+</footer>
+
+<script>
+{
+const D=[["Base","#0A1A1F"],["Surface","#152830"],["Elevated","#1E3A46"],["Border","#1E3A46"],["Text","#E8EDEF"],["Text 2","#8FA8B0"],["Disabled","#4A6470"],["Warn Bg","#2D1A0A"],["Cyan","#00C3F0"],["Blue","#2D78C3"],["Orange","#F07820"],["Green","#1EA882"]];
+const L=[["Base","#F5F6F7"],["Surface","#FFFFFF"],["Elevated","#EDF0F2"],["Border","#D8DFE3"],["Text","#0F1E26"],["Text 2","#5A7080"],["Disabled","#A8B8C0"],["Warn Bg","#FEF0DC"],["Blue","#2D78C3"],["Deep Blue","#1E4BE1"],["Orange","#F0960F"],["Green","#2D9678"]];
+const C=[["#2D78C3","입금-인터넷뱅킹"],["#2D9678","출금-CDATM"],["#F07820","개인정보 변경"],["#1E4BE1","신규계좌 등록"],["#00C3F0","공인인증서 발급"],["#D44A6A","이상거래 탐지"],["#8B5CF6","계좌 이체"],["#E8A020","카드 결제"],["#0EA472","입금-자동이체"],["#F04560","계좌 정지/잠금"],["#4EAFD4","출금-인터넷뱅킹"],["#A0748A","보안 설정 변경"],["#3BBFA0","적금/펀드 가입"],["#E06030","대출 실행"],["#6080E0","OTP 인증"],["#C0A020","해외송금"],["#30B8D0","모바일 뱅킹 로그인"],["#9840C0","비정상 접속 시도"],["#60A840","계좌 해지"],["#808090","기타/분류없음"]];
+const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*.299+((n>>8)&255)*.587+(n&255)*.114)/255};
+const sw=a=>a.map(([n,h])=>`<div style="background:${h};color:${lum(h)>.55?"#0b0b0c":"#f3f1ea"}"><b>${n}</b>${h}</div>`).join("");
+document.getElementById("swD").innerHTML=sw(D);
+document.getElementById("swL").innerHTML=sw(L);
+document.getElementById("cat").innerHTML=C.map(([h,n],i)=>`<div style="background:${h}"><i>C-${String(i+1).padStart(2,"0")}</i><span>${n}<br>${h}</span></div>`).join("");
+const T=[["10:10",0,"₩20,000"],["14:10",2,""],["15:11",1,"₩500,000"],["16:40",5,""],["17:02",6,"₩1,200,000"]];
+const tl=T.map(([t,i,m])=>`<div class="row"><time>${t}</time><div class="box" style="--c:${C[i][0]}"><span>${C[i][1]}</span><span>${m}</span></div></div>`).join("");
+document.getElementById("tlD").innerHTML=tl;document.getElementById("tlL").innerHTML=tl;
+const F=["KR","US","JP","CN","GB","FR","DE","IT","ES","CA","BR","AU","IN","VN","TH","SG","PH","ID","MY","HK","MX","TR","AE","NL","SE","CH","NO","FI","DK","PT","GR","ZA","KZ","UZ","MN","AR"];
+document.getElementById("fl").innerHTML=F.map(c=>`<figure><img src="cypress/flags/${c}.svg" alt="${c}" loading="lazy"></figure>`).join("");
+const I=[["terminal","통합단말"],["internet","인터넷뱅킹"],["mo","모바일"],["phone","폰뱅킹"],["atm","ATM"]];
+document.getElementById("ic").innerHTML=I.map(([f,n])=>`<figure><span><img src="cypress/icons/${f}.svg" alt=""></span>${n}</figure>`).join("");
+}
+</script>
