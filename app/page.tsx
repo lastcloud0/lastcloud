@@ -11,7 +11,7 @@ const WORK = [
   { img: "/work/3.jpg", name: "Lazy Night", cat: "UI" },
   { img: "/work/4.jpg", name: "Dorco", cat: "BX" },
   { img: "/work/5.jpg", name: "Kolon Mall", cat: "Motion" },
-  { img: "/work/6.png", name: "Current Exhibition", cat: "Web" },
+  { img: "/work/6.jpg", name: "Current Exhibition", cat: "Web" },
 ];
 
 export default function Home() {
