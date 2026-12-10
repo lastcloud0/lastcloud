@@ -11,7 +11,7 @@ const WORK = [
   { img: "/work/3.jpg", name: "Lazy Night", cat: "UI" },
   { img: "/work/4.jpg", name: "Dorco", cat: "BX" },
   { img: "/work/5.jpg", name: "Kolon Mall", cat: "Motion" },
-  { img: "/work/6.jpg", name: "Current Exhibition", cat: "Web" },
+  { img: "/asfa/cover.jpg", name: "ASFA Golf Federation", cat: "BX", href: "/asfa.html" },
 ];
 
 export default function Home() {
@@ -111,15 +111,26 @@ export default function Home() {
             <h2 className="section__title">Selected Work</h2>
           </div>
           <div className="work-grid reveal">
-            {WORK.map((w) => (
-              <div className="work-item" key={w.name}>
-                {w.img && <img src={w.img} alt={w.name} loading="lazy" />}
-                <div className="work-item__meta">
-                  <span>{w.name}</span>
-                  <span className="cat">{w.cat}</span>
+            {WORK.map((w) => {
+              const inner = (
+                <>
+                  {w.img && <img src={w.img} alt={w.name} loading="lazy" />}
+                  <div className="work-item__meta">
+                    <span>{w.name}</span>
+                    <span className="cat">{w.cat}</span>
+                  </div>
+                </>
+              );
+              return "href" in w && w.href ? (
+                <a className="work-item" key={w.name} href={w.href}>
+                  {inner}
+                </a>
+              ) : (
+                <div className="work-item" key={w.name}>
+                  {inner}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 

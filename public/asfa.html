@@ -1,0 +1,186 @@
+<title>ASFA Golf Case Study</title>
+<meta name="claude:search" content="lastcloud 포트폴리오 사이트 스타일에 맞춘 ASFA GOLF(아시아생활체육골프연맹) 프로젝트 상세 페이지. 검은 배경과 큰 산세리프 제목, 번호가 붙은 섹션으로 CI, 국가별 협회 심볼 24종, 인쇄물 목업, 홈페이지 구조를 보여준다. 다크 미니멀 케이스 스터디.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE lastcloud 사이트 그대로: 다크 미니멀 에디토리얼
+   IDEA lastcloud WORK 카드를 눌렀을 때 열리는 상세 페이지. 홈과 같은 토큰·클래스(section, section__num, section__title, cols, linkbtn, work-grid)
+   PICTURE 풀블리드 깃발 배너 + 24개 협회 심볼 그리드
+   COLOUR --bg #0b0b0c, --fg #f3f1ea, --muted #8d8b86, --line #f3f1ea1f (사이트 값 그대로), 이미지가 유일한 색
+   TYPE Pretendard 600/200 (미리보기는 Noto Sans KR 대체)
+   LAYOUT 홈과 동일: 거대한 히어로 타이틀 → 번호 섹션 → 0.9fr/1.1fr 컬럼 → 3:4 그리드 → 푸터 */
+:root{--bg:#0b0b0c;--fg:#f3f1ea;--muted:#8d8b86;--line:#f3f1ea1f;--maxw:1360px;--pad:max(clamp(1.25rem,5vw,5rem),env(safe-area-inset-left,0px));color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",ui-sans-serif,system-ui,"Apple SD Gothic Neo",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.topbar{position:fixed;inset:0 0 auto;z-index:50;mix-blend-mode:difference;display:flex;justify-content:space-between;align-items:center;padding:calc(1.5rem + env(safe-area-inset-top,0px)) var(--pad) 1.5rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.topbar b{font-size:1rem;font-weight:600;letter-spacing:.02em;text-transform:none;display:flex;align-items:center;gap:.5rem}
+.topbar nav{display:flex;gap:1.6rem}
+.topbar nav a{opacity:.75;transition:opacity .2s}
+.topbar nav a:hover{opacity:1}
+.hero{position:relative;isolation:isolate;padding-block:10rem 3rem}
+.hero::before{content:"";position:absolute;z-index:-1;inset:-15% 0 0;background:radial-gradient(50% 50% at 25% 18%,rgba(212,175,90,.14),transparent 68%),radial-gradient(45% 48% at 82% 26%,rgba(40,120,80,.14),transparent 70%);filter:blur(20px);pointer-events:none}
+.kicker{font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:2.2rem}
+.hero__title{font-size:clamp(3.2rem,13vw,13rem);font-weight:600;line-height:.92;letter-spacing:-.045em}
+.thin{color:var(--muted);font-weight:200}
+.hero__foot{display:grid;grid-template-columns:1fr;gap:2rem;margin-top:4rem;align-items:end}
+.lede-sm{max-width:42ch;color:var(--muted);font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.65}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2rem;font-size:.95rem}
+.meta dt{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.bleed{margin-top:3rem;aspect-ratio:16/8;overflow:hidden;background:#141416}
+.bleed img{width:100%;height:100%;object-fit:cover}
+.section{border-top:1px solid var(--line);padding-block:clamp(4rem,9vw,9rem)}
+.section__head{display:grid;gap:1rem;margin-bottom:clamp(2.5rem,6vw,5rem)}
+.section__num{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.section__title{font-size:clamp(2.2rem,6vw,5rem);font-weight:600;line-height:1.02;letter-spacing:-.03em}
+.cols{display:grid;grid-template-columns:1fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.label{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:clamp(1.5rem,3vw,2.4rem);font-weight:500;line-height:1.28;letter-spacing:-.02em}
+.muted{color:var(--muted)}
+.body{color:var(--muted);font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.75;margin-top:1.6rem;max-width:56ch}
+.rows{border-top:1px solid var(--line)}
+.rows li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1rem;padding-block:1.1rem;border-bottom:1px solid var(--line)}
+.rows b{font-weight:500;font-size:1.15rem}
+.rows span{color:var(--muted)}
+.panel{background:#141416;overflow:hidden}
+.cap{display:flex;justify-content:space-between;gap:1rem;padding-top:.9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.sym{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.4rem,1vw,.8rem)}
+.sym figure{position:relative;background:#141416;aspect-ratio:1;overflow:hidden}
+.sym img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.sym figure:hover img{transform:scale(1.06)}
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.5rem,2vw,1.4rem)}
+.work-item{position:relative;aspect-ratio:3/4;overflow:hidden;background:#141416}
+.work-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.work-item:hover img{transform:scale(1.05)}
+.work-item__meta{position:absolute;inset:auto 0 0;z-index:1;display:flex;justify-content:space-between;padding:1rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.work-item__meta .cat{color:var(--muted)}
+.wide{margin-top:clamp(.5rem,2vw,1.4rem);aspect-ratio:16/9}
+.wide img{width:100%;height:100%;object-fit:cover}
+.channel{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-block:1.2rem;border-bottom:1px solid var(--line);font-size:clamp(1.8rem,4vw,3.2rem);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.channel small{font-size:clamp(.85rem,1.2vw,1rem);font-weight:400;letter-spacing:0;color:var(--muted);text-align:right}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:clamp(3rem,6vw,5rem)}
+.stats b{display:block;font-size:clamp(2.4rem,6vw,5rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+.stats small{display:block;margin-top:.8rem;font-size:.8rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.linkbtn{display:inline-flex;align-items:center;gap:.7rem;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:1px solid var(--line);font-size:1.05rem;font-weight:500;transition:gap .25s,border-color .25s}
+.linkbtn:hover{gap:1.1rem;border-color:var(--fg)}
+.footer{border-top:1px solid var(--line);padding-block:clamp(4rem,9vw,8rem) calc(3rem + env(safe-area-inset-bottom,0px))}
+.footer__big{font-size:clamp(2.4rem,8vw,6rem);font-weight:600;line-height:1;letter-spacing:-.03em;margin-bottom:2.5rem}
+.footer__row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2rem}
+.footer__links{display:flex;gap:1.6rem;color:var(--muted);font-size:.95rem}
+.footer__links a:hover{color:var(--fg)}
+.footer__copy{color:var(--muted);font-size:.78rem;letter-spacing:.05em}
+@media(min-width:900px){.cols{grid-template-columns:.9fr 1.1fr}.hero__foot{grid-template-columns:1fr auto}.meta{grid-template-columns:repeat(4,auto)}.work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sym{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:560px){.rows li{grid-template-columns:1fr;gap:.2rem}.stats{grid-template-columns:1fr;gap:1.6rem}.topbar nav{gap:1rem}.channel{flex-wrap:wrap}.channel small{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="topbar">
+  <b><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 2l5 10 4-7 4 7 5-10"/></svg>lastcloud</b>
+  <nav><a href="#">← Work</a><a href="#contact">Contact</a></nav>
+</header>
+
+<section class="hero wrap">
+  <p class="kicker">BX · CI · Web — 2025</p>
+  <h1 class="hero__title">ASFA<br><span class="thin">Golf</span></h1>
+  <div class="hero__foot">
+    <p class="lede-sm">아시아생활체육골프연맹의 브랜드를 처음부터 만들었습니다. 엠블럼과 로고, 회원국 협회 심볼, 인쇄물, 그리고 홈페이지까지.</p>
+    <dl class="meta">
+      <div><dt>Client</dt><dd>아시아생활체육골프연맹</dd></div>
+      <div><dt>Year</dt><dd>2025.04 – 12</dd></div>
+      <div><dt>Role</dt><dd>BX · UI Design</dd></div>
+      <div><dt>Scope</dt><dd>CI, Print, Web</dd></div>
+    </dl>
+  </div>
+  <div class="bleed"><img src="asfa/hero.jpg" alt="ASFA 엠블럼이 새겨진 녹색 깃발이 골프장 위로 휘날리는 목업"></div>
+</section>
+
+<section class="section"><div class="wrap">
+  <div class="section__head"><span class="section__num">01 — Overview</span></div>
+  <div class="cols">
+    <span class="label">Challenge</span>
+    <div>
+      <p class="lede">아시아 22개국을,<br><span class="muted">하나의 홀컵에.</span></p>
+      <p class="body">새로 출범한 국제 연맹에는 이름 말고는 아무것도 없었습니다. 여러 나라가 함께 쓸 수 있을 만큼 국제적이면서, 협회다운 무게감이 있는 아이덴티티가 필요했습니다. "Play Together, Go Together"라는 슬로건을 출발점으로 삼았습니다.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section__head"><span class="section__num">02 — Identity</span><h2 class="section__title">The Emblem</h2></div>
+  <div class="cols">
+    <div class="panel"><img src="asfa/logo-white.jpg" alt="ASFA 엠블럼과 로고타입, 화이트 버전"></div>
+    <div>
+      <p class="lede">골프를 상징하는 네 가지 요소를<br><span class="muted">하나의 문장(紋章)으로.</span></p>
+      <ul class="rows" style="margin-top:2rem">
+        <li><b>Eagle</b><span>연맹의 권위와 비상. 버디보다 한 타 적은 이글</span></li>
+        <li><b>Flagstick</b><span>양 날개 뒤로 교차하는 두 개의 깃대</span></li>
+        <li><b>9 + 9 Holes</b><span>18홀 한 라운드를 뜻하는 좌우 월계수</span></li>
+        <li><b>Golf Ball</b><span>홀컵 안에 회원국이 하나로 모인 모습</span></li>
+      </ul>
+    </div>
+  </div>
+  <figure style="margin-top:clamp(3rem,6vw,5rem)">
+    <div class="panel"><img src="asfa/process.jpg" alt="엠블럼 수정 전후 비교 체크리스트"></div>
+    <figcaption class="cap"><span>Refinement</span><span>자간 · 법인 표기 · 디테일 정리</span></figcaption>
+  </figure>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section__head"><span class="section__num">03 — System</span><h2 class="section__title">24 Associations,<br><span class="thin">One Emblem</span></h2></div>
+  <div class="sym" id="sym"></div>
+  <p class="body">골프공 자리에 각국 국기를 넣어 회원국 협회 심볼을 만들었습니다. 연맹과 각국 협회가 같은 틀을 공유합니다.</p>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section__head"><span class="section__num">04 — Application</span><h2 class="section__title">In Hand</h2></div>
+  <div class="work-grid">
+    <div class="work-item"><img src="asfa/cover.jpg" alt="종이에 금박 양각된 엠블럼" loading="lazy"><div class="work-item__meta"><span>Foil Emboss</span><span class="cat">Print</span></div></div>
+    <div class="work-item"><img src="asfa/gold.jpg" alt="회색 벽 위의 입체 금속 엠블럼" loading="lazy"><div class="work-item__meta"><span>Signage</span><span class="cat">3D</span></div></div>
+    <div class="work-item"><img src="asfa/poster.jpg" alt="창립기념 골프대회 포스터" loading="lazy" style="object-position:top"><div class="work-item__meta"><span>Tournament</span><span class="cat">Poster</span></div></div>
+    <div class="work-item"><img src="asfa/goldblack.jpg" alt="검은 배경 위 금색 엠블럼" loading="lazy"><div class="work-item__meta"><span>Gold on Black</span><span class="cat">CI</span></div></div>
+    <div class="work-item"><img src="asfa/dark.jpg" alt="어두운 벽의 금속 엠블럼 목업" loading="lazy"><div class="work-item__meta"><span>Plaque</span><span class="cat">350mm</span></div></div>
+    <div class="work-item"><img src="asfa/s01.jpg" alt="연맹 기본 엠블럼" loading="lazy" style="object-fit:contain;padding:12%"><div class="work-item__meta"><span>Master Mark</span><span class="cat">CI</span></div></div>
+  </div>
+  <figure class="wide panel"><img src="asfa/cert.jpg" alt="골프장에서 정회원 증서를 들고 있는 회원 이미지" loading="lazy"></figure>
+  <figcaption class="cap"><span>Membership Certificate</span><span>정회원 등록 기념 증서</span></figcaption>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section__head"><span class="section__num">05 — Web</span><h2 class="section__title">asfagolf.org</h2></div>
+  <div class="cols">
+    <div>
+      <p class="lede">가입부터 회원증,<br><span class="muted">대회 신청까지 한 흐름으로.</span></p>
+      <p class="body">협회 소개와 투어 정보, 회원국 현황, 회원 서비스를 네 갈래로 정리했습니다. 오픈 후에도 회원 등급 구분 회원증, 갤러리·보도자료 화면, 회원 특전 상세 페이지를 이어서 개선했습니다.</p>
+      <a class="linkbtn" href="https://www.asfagolf.org">Visit asfagolf.org <span>→</span></a>
+    </div>
+    <div>
+      <div class="channel">Federation <small>인삿말 · 소개 · 조직도 · 오시는길</small></div>
+      <div class="channel">Tour <small>투어소개 · 혜택 · 공지</small></div>
+      <div class="channel">Members <small>회원국 · 지역별 분포도</small></div>
+      <div class="channel">My Page <small>회원증 · 관심선수 · 대회 이력</small></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div><b>22</b><small>Member Countries</small></div>
+    <div><b>24</b><small>Association Marks</small></div>
+    <div><b>9</b><small>Months</small></div>
+  </div>
+</div></section>
+
+<footer class="footer wrap" id="contact">
+  <h2 class="footer__big">Let's build<br>what's next.</h2>
+  <div class="footer__row">
+    <div class="footer__links"><a href="#">← All Work</a><a href="#">Email</a><a href="#">Instagram</a></div>
+    <p class="footer__copy">© 2026 lastcloud</p>
+  </div>
+</footer>
+
+<script>
+{
+const names=["Korea","Bangladesh","Cambodia","China","Chinese Taipei","Hong Kong","India","Indonesia","Japan","Macau","Malaysia","Philippines","Singapore","Thailand","Vietnam","Uzbekistan","Australia","Iran","Iraq","Israel","Pakistan","Qatar","Kazakhstan","Laos"];
+document.getElementById("sym").innerHTML=names.map((n,i)=>`<figure><img src="asfa/s${String(i+1).padStart(2,"0")}.jpg" alt="${n} Golf Association 심볼" loading="lazy"></figure>`).join("");
+}
+</script>
