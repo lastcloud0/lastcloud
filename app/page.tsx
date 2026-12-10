@@ -9,7 +9,7 @@ const WORK = [
   { img: "/work/1.jpg", name: "Pledis Keyring", cat: "BX" },
   { img: "/work/2.jpg", name: "QLO App", cat: "UX" },
   { img: "/work/3.jpg", name: "Lazy Night", cat: "UI" },
-  { img: "/work/4.jpg", name: "Dorco", cat: "BX" },
+  { img: "/reveshot/assets/cover.jpg", name: "ReveShot", cat: "Detail Page", href: "/reveshot.html" },
   { img: "/cypress/hero.jpg", name: "CypressADS", cat: "UX/UI", href: "/cypress.html" },
   { img: "/asfa/logo-white.jpg", name: "ASFA Golf Federation", cat: "BX", href: "/asfa.html" },
 ];

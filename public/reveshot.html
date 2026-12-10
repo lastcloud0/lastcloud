@@ -1,0 +1,223 @@
+<title>ReveShot Case Study</title>
+<meta name="claude:search" content="lastcloud 포트폴리오 사이트 스타일에 맞춘 ASFA GOLF(아시아생활체육골프연맹) 프로젝트 상세 페이지. 검은 배경과 큰 산세리프 제목, 번호가 붙은 섹션으로 CI, 국가별 협회 심볼 24종, 인쇄물 목업, 홈페이지 구조를 보여준다. 다크 미니멀 케이스 스터디.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE lastcloud 사이트 그대로: 다크 미니멀 에디토리얼
+   IDEA lastcloud WORK 카드를 눌렀을 때 열리는 상세 페이지. 홈과 같은 토큰·클래스(section, section__num, section__title, cols, linkbtn, work-grid)
+   PICTURE 풀블리드 깃발 배너 + 24개 협회 심볼 그리드
+   COLOUR --bg #0b0b0c, --fg #f3f1ea, --muted #8d8b86, --line #f3f1ea1f (사이트 값 그대로), 이미지가 유일한 색
+   TYPE Pretendard 600/200 (미리보기는 Noto Sans KR 대체)
+   LAYOUT 홈과 동일: 거대한 히어로 타이틀 → 번호 섹션 → 0.9fr/1.1fr 컬럼 → 3:4 그리드 → 푸터 */
+:root{--bg:#0b0b0c;--fg:#f3f1ea;--muted:#8d8b86;--line:#f3f1ea1f;--maxw:1360px;--pad:max(clamp(1.25rem,5vw,5rem),env(safe-area-inset-left,0px));color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",ui-sans-serif,system-ui,"Apple SD Gothic Neo",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.topbar{position:fixed;inset:0 0 auto;z-index:50;mix-blend-mode:difference;display:flex;justify-content:space-between;align-items:center;padding:calc(1.5rem + env(safe-area-inset-top,0px)) var(--pad) 1.5rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.topbar b{font-size:1rem;font-weight:600;letter-spacing:.02em;text-transform:none;display:flex;align-items:center;gap:.5rem}
+.topbar nav{display:flex;gap:1.6rem}
+.topbar nav a{opacity:.75;transition:opacity .2s}
+.topbar nav a:hover{opacity:1}
+.hero{position:relative;isolation:isolate;padding-block:10rem 3rem}
+.hero::before{content:"";position:absolute;z-index:-1;inset:-15% 0 0;background:radial-gradient(50% 50% at 25% 18%,rgba(212,175,90,.14),transparent 68%),radial-gradient(45% 48% at 82% 26%,rgba(40,120,80,.14),transparent 70%);filter:blur(20px);pointer-events:none}
+.kicker{font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:2.2rem}
+.hero__title{font-size:clamp(3.2rem,13vw,13rem);font-weight:600;line-height:.92;letter-spacing:-.045em}
+.thin{color:var(--muted);font-weight:200}
+.hero__foot{display:grid;grid-template-columns:1fr;gap:2rem;margin-top:4rem;align-items:end}
+.lede-sm{max-width:42ch;color:var(--muted);font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.65}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2rem;font-size:.95rem}
+.meta dt{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.bleed{margin-top:3rem;aspect-ratio:16/8;overflow:hidden;background:#141416}
+.bleed img{width:100%;height:100%;object-fit:cover}
+.section{border-top:1px solid var(--line);padding-block:clamp(4rem,9vw,9rem)}
+.section__head{display:grid;gap:1rem;margin-bottom:clamp(2.5rem,6vw,5rem)}
+.section__num{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.section__title{font-size:clamp(2.2rem,6vw,5rem);font-weight:600;line-height:1.02;letter-spacing:-.03em}
+.cols{display:grid;grid-template-columns:1fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.label{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:clamp(1.5rem,3vw,2.4rem);font-weight:500;line-height:1.28;letter-spacing:-.02em}
+.muted{color:var(--muted)}
+.body{color:var(--muted);font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.75;margin-top:1.6rem;max-width:56ch}
+.rows{border-top:1px solid var(--line)}
+.rows li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1rem;padding-block:1.1rem;border-bottom:1px solid var(--line)}
+.rows b{font-weight:500;font-size:1.15rem}
+.rows span{color:var(--muted)}
+.panel{background:#141416;overflow:hidden}
+.cap{display:flex;justify-content:space-between;gap:1rem;padding-top:.9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.sym{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.4rem,1vw,.8rem)}
+.sym figure{position:relative;background:#141416;aspect-ratio:1;overflow:hidden}
+.sym img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.sym figure:hover img{transform:scale(1.06)}
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.5rem,2vw,1.4rem)}
+.work-item{position:relative;aspect-ratio:3/4;overflow:hidden;background:#141416}
+.work-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.work-item:hover img{transform:scale(1.05)}
+.work-item__meta{position:absolute;inset:auto 0 0;z-index:1;display:flex;justify-content:space-between;padding:1rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.work-item__meta .cat{color:var(--muted)}
+.wide{margin-top:clamp(.5rem,2vw,1.4rem);aspect-ratio:16/9}
+.wide img{width:100%;height:100%;object-fit:cover}
+.channel{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-block:1.2rem;border-bottom:1px solid var(--line);font-size:clamp(1.8rem,4vw,3.2rem);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.channel small{font-size:clamp(.85rem,1.2vw,1rem);font-weight:400;letter-spacing:0;color:var(--muted);text-align:right}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:clamp(3rem,6vw,5rem)}
+.stats b{display:block;font-size:clamp(2.4rem,6vw,5rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+.stats small{display:block;margin-top:.8rem;font-size:.8rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.linkbtn{display:inline-flex;align-items:center;gap:.7rem;margin-top:2.2rem;padding-bottom:.35rem;border-bottom:1px solid var(--line);font-size:1.05rem;font-weight:500;transition:gap .25s,border-color .25s}
+.linkbtn:hover{gap:1.1rem;border-color:var(--fg)}
+.footer{border-top:1px solid var(--line);padding-block:clamp(4rem,9vw,8rem) calc(3rem + env(safe-area-inset-bottom,0px))}
+.footer__big{font-size:clamp(2.4rem,8vw,6rem);font-weight:600;line-height:1;letter-spacing:-.03em;margin-bottom:2.5rem}
+.footer__row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2rem}
+.footer__links{display:flex;gap:1.6rem;color:var(--muted);font-size:.95rem}
+.footer__links a:hover{color:var(--fg)}
+.footer__copy{color:var(--muted);font-size:.78rem;letter-spacing:.05em}
+@media(min-width:900px){.cols{grid-template-columns:.9fr 1.1fr}.hero__foot{grid-template-columns:1fr auto}.meta{grid-template-columns:repeat(4,auto)}.work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sym{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:560px){.rows li{grid-template-columns:1fr;gap:.2rem}.stats{grid-template-columns:1fr;gap:1.6rem}.topbar nav{gap:1rem}.channel{flex-wrap:wrap}.channel small{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Reveshot 상세 본문 전용 (rs- 접두사, 사이트 공용 클래스와 충돌 없음) */
+.rs-body{color:var(--muted);font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.75;margin-top:1.6rem;max-width:56ch}
+.rs-gap{margin-top:clamp(3rem,6vw,5rem)}
+.rs-cap{display:flex;justify-content:space-between;gap:1rem;padding-top:.9rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.rs-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.5rem,2vw,1.4rem);margin-top:clamp(3rem,6vw,5rem)}
+.rs-scroll{height:min(82vh,860px);overflow-y:auto;background:#141416;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;overscroll-behavior:contain}
+.rs-scroll img{display:block;width:100%;height:auto}
+.rs-flow{list-style:none;margin:2rem 0 0;padding:0;border-top:1px solid var(--line);counter-reset:f}
+.rs-flow li{display:grid;grid-template-columns:minmax(0,7rem) minmax(0,1fr);gap:1rem;padding-block:1.1rem;border-bottom:1px solid var(--line)}
+.rs-flow b{font-weight:500;font-size:1.1rem}
+.rs-flow span{color:var(--muted)}
+.rs-banners{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:clamp(.5rem,2vw,1.4rem);align-items:stretch}
+.rs-banners figure{margin:0;background:#141416;overflow:hidden}
+.rs-banners img{display:block;width:100%;height:100%;object-fit:cover}
+.rs-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin-top:clamp(3rem,6vw,5rem)}
+.rs-stats b{display:block;font-size:clamp(2.4rem,6vw,5rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+.rs-stats small{display:block;margin-top:.8rem;font-size:.8rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:560px){
+  .work-grid,.rs-compare,.rs-banners,.rs-stats{grid-template-columns:1fr}
+  .rs-scroll{height:70vh}
+  .rs-flow li{grid-template-columns:1fr;gap:.2rem}
+  .rs-stats{gap:1.6rem}
+}
+
+</style>
+
+<header class="topbar">
+  <a href="/" aria-label="lastcloud home"><b><img src="/logo.svg" alt="" aria-hidden="true" style="height:15px;width:auto">lastcloud</b></a>
+  <nav><a href="/#omni">OMNI</a><a href="/#work">Work</a><a href="/#contact">Contact</a></nav>
+</header>
+
+<section class="hero">
+  <p class="kicker">Detail Page · Visual — 2025</p>
+  <h1 class="hero__title">Rêve<span class="thin">Shot</span></h1>
+  <div class="hero__foot">
+    <p class="lede-sm">활력과 피부를 함께 챙기는 에너지젤, 레브샷의 상세페이지를 새로 설계했습니다. 공감에서 시작해 근거, 루틴, 구매까지 한 줄로 읽히는 흐름으로.</p>
+    <dl class="meta">
+      <div><dt>Client</dt><dd>Lubsery</dd></div>
+      <div><dt>Year</dt><dd>2025.08 – 09</dd></div>
+      <div><dt>Role</dt><dd>Detail Page Design</dd></div>
+      <div><dt>Scope</dt><dd>상세 · 배너 · 비주얼</dd></div>
+    </dl>
+  </div>
+  <div class="bleed"><img src="/reveshot/assets/hero.jpg" alt="잔잔한 물결 위에 서 있는 파란 레브샷 파우치"></div>
+</section>
+
+<section class="section">
+  <div class="section__head"><span class="section__num">01 — Problem</span><h2 class="section__title">Lost in Data</h2></div>
+  <div class="cols">
+    <span class="label">Before</span>
+    <div>
+      <p class="lede">에너지젤인데, 왜 피부까지?<br><span class="muted">답이 한 화면에 보이지 않았다.</span></p>
+      <p class="rs-body">기존 상세페이지는 진한 보라와 파랑 위에 성분 수치, 아이콘, 강조색이 한꺼번에 몰려 있었습니다. 활력과 피부를 함께 챙긴다는 제품의 핵심이 정보 더미에 묻혀, 처음 보는 사람이 왜 사야 하는지 따라가기 어려웠습니다.</p>
+    </div>
+  </div>
+  <div class="rs-compare">
+    <figure><div class="rs-scroll"><img src="/reveshot/assets/page-before.jpg" alt="기존 레브샷 상세페이지 전체" loading="lazy"></div><figcaption class="rs-cap"><span>Before</span><span>기존 상세페이지</span></figcaption></figure>
+    <figure><div class="rs-scroll"><img src="/reveshot/assets/page-after.jpg" alt="새로 디자인한 레브샷 상세페이지 전체" loading="lazy"></div><figcaption class="rs-cap"><span>After</span><span>스크롤해서 보기</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head"><span class="section__num">02 — Approach</span><h2 class="section__title">Story<br><span class="thin">First</span></h2></div>
+  <div class="cols">
+    <span class="label">Flow</span>
+    <div>
+      <p class="lede">수치보다 먼저,<br><span class="muted">지친 하루에 공감하게.</span></p>
+      <ol class="rs-flow">
+        <li><b>공감</b><span>"오늘 빛낼까요? 빛낼까요?" 지친 하루를 보내는 네 사람의 장면으로 시작</span></li>
+        <li><b>차별점</b><span>기존 에너지젤과 나란히 놓고 활력 × 회복 × 이너뷰티 복합 설계를 설명</span></li>
+        <li><b>근거</b><span>4주 성분 데이터와 피부 수치를 제품 둘레의 그래프로</span></li>
+        <li><b>신뢰</b><span>후기와 HACCP 인증을 구매 직전에 배치</span></li>
+        <li><b>루틴</b><span>운동, 회식, 육아, 공부. 상황별로 먹는 장면을 제안</span></li>
+        <li><b>구매</b><span>5포 체험부터 50포 공유까지 패키지 4종</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="work-grid rs-gap">
+    <div class="work-item"><img src="/reveshot/assets/compare.jpg" alt="기존 에너지젤과 레브샷을 비교한 섹션" loading="lazy"><div class="work-item__meta"><span>Comparison</span><span class="cat">Section</span></div></div>
+    <div class="work-item"><img src="/reveshot/assets/data-ingredient.jpg" alt="4주 성분 데이터를 제품 둘레에 배치한 섹션" loading="lazy"><div class="work-item__meta"><span>Ingredient Data</span><span class="cat">Section</span></div></div>
+    <div class="work-item"><img src="/reveshot/assets/data-skin.jpg" alt="피부 수분과 탄력 변화 수치를 인물 옆에 배치한 섹션" loading="lazy"><div class="work-item__meta"><span>Skin Data</span><span class="cat">Section</span></div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head"><span class="section__num">03 — Visual</span><h2 class="section__title">Clear Blue</h2></div>
+  <div class="cols">
+    <span class="label">Tone</span>
+    <div>
+      <p class="lede">물 위에 선 한 포.<br><span class="muted">맑은 블루로 톤을 정리했다.</span></p>
+      <p class="rs-body">제품의 코발트 블루를 중심에 두고 하늘과 물결 배경을 만들어 무거웠던 보라 톤을 걷어냈습니다. 상황별 인물 컷은 AI로 생성한 뒤 보정해 한 장면처럼 이어지도록 맞췄습니다.</p>
+    </div>
+  </div>
+  <div class="work-grid rs-gap">
+    <div class="work-item"><img src="/reveshot/assets/persona-study.jpg" alt="책상에서 공부하는 학생과 레브샷" loading="lazy"><div class="work-item__meta"><span>Study</span><span class="cat">Routine</span></div></div>
+    <div class="work-item"><img src="/reveshot/assets/persona-night.jpg" alt="밤거리에서 레브샷을 들고 웃는 여성" loading="lazy"><div class="work-item__meta"><span>After Work</span><span class="cat">Routine</span></div></div>
+    <div class="work-item"><img src="/reveshot/assets/persona-skin.jpg" alt="맑은 피부의 모델 인물 컷" loading="lazy"><div class="work-item__meta"><span>Inner Beauty</span><span class="cat">Model</span></div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__head"><span class="section__num">04 — Banner</span><h2 class="section__title">Web &amp; Mobile</h2></div>
+  <div class="rs-banners">
+    <figure class="rs-web"><img src="/reveshot/assets/banner-web-1.jpg" alt="물결 위 레브샷 웹 배너" loading="lazy"></figure>
+    <figure class="rs-mo"><img src="/reveshot/assets/banner-mo-1.jpg" alt="물결 위 레브샷 모바일 배너" loading="lazy"></figure>
+    <figure class="rs-web"><img src="/reveshot/assets/banner-web-2.jpg" alt="모델과 레브샷 묶음 웹 배너" loading="lazy"></figure>
+    <figure class="rs-mo"><img src="/reveshot/assets/banner-mo-2.jpg" alt="모델과 레브샷 묶음 모바일 배너" loading="lazy"></figure>
+  </div>
+  <p class="rs-cap"><span>Main Banner</span><span>1920 / 750</span></p>
+</section>
+
+<section class="section">
+  <div class="section__head"><span class="section__num">05 — Result</span></div>
+  <div class="cols">
+    <span class="label">Outcome</span>
+    <div>
+      <p class="lede">길어도 끝까지 읽히는 상세.<br><span class="muted">메시지 하나, 장면 하나씩.</span></p>
+      <p class="rs-body">15개 섹션을 한 섹션에 한 메시지만 담도록 다시 나눴습니다. 공감 → 근거 → 루틴 → 구매로 이어지는 순서 덕분에 정보는 그대로 두고도 훨씬 가볍게 읽힙니다.</p>
+    </div>
+  </div>
+  <div class="rs-stats">
+    <div><b>15</b><small>Sections</small></div>
+    <div><b>4</b><small>Daily Routines</small></div>
+    <div><b>2</b><small>Banner Sizes</small></div>
+  </div>
+  <a class="linkbtn" href="/cypress.html">Next Project <span class="arr">→</span></a>
+</section>
+
+
+<footer class="footer wrap" id="contact">
+  <h2 class="footer__big">Let's build<br>what's next.</h2>
+  <div class="footer__row">
+    <div class="footer__links"><a href="/#work">← All Work</a><a href="mailto:jhy0219@gmail.com">Email</a><a href="https://www.instagram.com/lastcloud_official/" target="_blank" rel="noreferrer">Instagram</a></div>
+    <p class="footer__copy">© 2026 lastcloud</p>
+  </div>
+</footer>
+
+<script>
+{
+const names=["Korea","Bangladesh","Cambodia","China","Chinese Taipei","Hong Kong","India","Indonesia","Japan","Macau","Malaysia","Philippines","Singapore","Thailand","Vietnam","Uzbekistan","Australia","Iran","Iraq","Israel","Pakistan","Qatar","Kazakhstan","Laos"];
+document.getElementById("sym").innerHTML=names.map((n,i)=>`<figure><img src="asfa/s${String(i+1).padStart(2,"0")}.jpg" alt="${n} Golf Association 심볼" loading="lazy"></figure>`).join("");
+}
+</script>
