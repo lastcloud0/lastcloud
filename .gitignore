@@ -6,3 +6,6 @@
 next-env.d.ts
 .env*.local
 .DS_Store
+
+# large HDRIs — keep out of the repo (use a small/compressed env for deploy)
+*.exr

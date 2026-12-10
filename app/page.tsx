@@ -1,150 +1,162 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
-import WorkOverlay from "@/components/WorkOverlay";
+import { useEffect } from "react";
 
-const LastcloudScene = dynamic(() => import("@/components/LastcloudScene"), { ssr: false });
+const GradientOrb = dynamic(() => import("@/components/GradientOrb"), { ssr: false });
+
+const WORK = [
+  { img: "/work/1.jpg", name: "Pledis Keyring", cat: "BX" },
+  { img: "", name: "QLO App", cat: "UX" },
+  { img: "", name: "Lazy Night", cat: "UI" },
+  { img: "", name: "Dorco", cat: "BX" },
+  { img: "", name: "Kolon Mall", cat: "Motion" },
+  { img: "", name: "Current Exhibition", cat: "Web" },
+];
 
 export default function Home() {
-  const [workOpen, setWorkOpen] = useState(false);
-  const pausedRef = useRef(false); // pause the 3D render while the overlay covers the screen
-
-  const lenisCtl = () =>
-    (window as unknown as { __lenis?: { stop(): void; start(): void } }).__lenis;
-
-  const openWork = useCallback(() => {
-    setWorkOpen(true);
-    pausedRef.current = true; // opaque overlay covers the screen -> stop the main 3D (overlay has its own starfield)
-    lenisCtl()?.stop(); // release the wheel so the card grid scrolls natively
-    if (window.location.hash !== "#work") {
-      window.history.pushState({ work: 1 }, "", "#work");
-    }
-  }, []);
-
-  const closeWork = useCallback(() => {
-    if (window.location.hash === "#work") {
-      window.history.back();
-    } else {
-      setWorkOpen(false);
-      pausedRef.current = false;
-      lenisCtl()?.start();
-    }
-  }, []);
-
   useEffect(() => {
-    const onPop = () => {
-      setWorkOpen(false);
-      pausedRef.current = false;
-      lenisCtl()?.start();
-    };
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, []);
-
-  // slide home left while the portfolio comes in from the right (viewpoint pans right)
-  useEffect(() => {
-    document.body.classList.toggle("work-open", workOpen);
-    document.documentElement.style.overflow = workOpen ? "hidden" : "";
-  }, [workOpen]);
-
-  // open the portfolio on load if the URL is #work (deep link / refresh)
-  useEffect(() => {
-    if (window.location.hash === "#work") {
-      setWorkOpen(true);
-      pausedRef.current = true;
-      lenisCtl()?.stop();
-    }
+    const els = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
   return (
     <>
-      <LastcloudScene pausedRef={pausedRef} />
+      <header className="topbar">
+        <a className="brand" href="#top">
+          <img className="brand__mark" src="/logo.svg" alt="" aria-hidden="true" />
+          <b>lastcloud</b>
+        </a>
+        <nav>
+          <a href="#omni">OMNI</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
 
-      <div className="content">
+      <main className="wrap">
         {/* HERO */}
         <section className="hero">
-          <div className="hero__top">
-            <span>lastcloud</span>
-            <span>©2026</span>
+          <div className="reveal">
+            <p className="hero__kicker">AI · Design · Creative Technology</p>
+            <h1 className="hero__title">
+              Beyond<br />the <span className="thin">Clouds</span>
+            </h1>
           </div>
-          <div className="hero__bottom">
-            <div className="hero__tag">AI · Design · Creative Technology</div>
-            <div className="hero__scroll">scroll ↓</div>
-          </div>
-        </section>
-
-        {/* 01 LASTCLOUD */}
-        <section className="left">
-          <div className="panel">
-            <h2>Your Creative<br />Basecamp</h2>
-            <p>
-              LastCloud는 AI 프로덕트, 디자인, 콘텐츠가 모이는 창작 베이스캠프입니다.
-              다양한 아이디어를 만들고, 연결하고, 한곳에서 경험할 수 있습니다.
+          <div className="hero__foot reveal">
+            <p className="hero__lede">
+              lastcloud는 전호영의 창작 베이스캠프입니다. AI 프로덕트, 디자인, 콘텐츠를 경계 없이 만듭니다.
             </p>
+            <span className="hero__scroll">Scroll</span>
           </div>
         </section>
 
-        {/* 02 OMNI — pinned: logo morphs into ring + wave */}
-        <section className="right pin-section pin-omni">
-          <div className="pin-inner">
-            <div className="panel">
-              <h2>Your Universal<br />AI Assistant OMNI</h2>
-              <p>OMNI는 더 직관적인 AI 경험을 위해 설계된 멀티모달(Multimodal) AI 비서입니다.</p>
-              <div className="cta-row">
-                <a className="cta" href="https://omni-teal.vercel.app/" target="_blank" rel="noreferrer">
-                  OMNI 열기 →
-                </a>
-              </div>
+        {/* 01 — ABOUT */}
+        <section className="section">
+          <div className="section__head reveal">
+            <span className="section__num">01 — Index</span>
+          </div>
+          <div className="cols reveal">
+            <span className="label">About</span>
+            <div>
+              <p className="lede">
+                흩어진 아이디어를, <span className="muted">하나의 형태로.</span>
+              </p>
+              <p className="body">
+                AI 프로덕트, 디자인, 영상 — 서로 다른 작업들을 한 곳에 모아 경험으로 연결합니다.
+                만들고, 잇고, 보여주는 모든 과정을 직접 설계합니다.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* 03 DESIGN — pinned: logo explodes into cubes */}
-        <section className="left pin-section pin-explode">
-          <div className="pin-inner">
-            <div className="panel">
-              <h2>Design Beyond<br />the Surface</h2>
-              <p>브랜드, UI, 그래픽 감각적인 비주얼과 정교한 디테일의 작업들.</p>
-              <div className="cta-row">
-                <button className="cta" onClick={openWork}>포트폴리오 보기 →</button>
-              </div>
+        {/* 02 — OMNI */}
+        <section className="section" id="omni">
+          <div className="section__head reveal">
+            <span className="section__num">02 — OMNI</span>
+            <h2 className="section__title">Your Universal<br />AI Assistant</h2>
+          </div>
+          <div className="omni reveal">
+            <div className="omni__orb">
+              <GradientOrb config={{ background: "#0b0b0c", rotationSpeed: 0.3 }} />
+            </div>
+            <div>
+              <p className="body" style={{ maxWidth: "46ch", fontSize: "1.15rem" }}>
+                OMNI는 더 직관적인 AI 경험을 위해 설계된 멀티모달 AI 비서입니다.
+                Vision과 Chat, 여러 AI 기능을 하나의 입구로 모았습니다.
+              </p>
+              <a className="linkbtn" href="https://omni-teal.vercel.app/" target="_blank" rel="noreferrer">
+                Open OMNI <span className="arr">→</span>
+              </a>
             </div>
           </div>
         </section>
 
-        {/* 04 CHANNELS — temporarily removed (uncomment to restore)
-        <section className="right pin-section pin-youtube">
-          <div className="pin-inner">
-            <div className="panel">
-              <div className="stat">
-                3,388,875<span>Views</span>
+        {/* 03 — WORK */}
+        <section className="section" id="work">
+          <div className="section__head reveal">
+            <span className="section__num">03 — Work</span>
+            <h2 className="section__title">Selected Work</h2>
+          </div>
+          <div className="work-grid reveal">
+            {WORK.map((w) => (
+              <div className="work-item" key={w.name}>
+                {w.img && <img src={w.img} alt={w.name} loading="lazy" />}
+                <div className="work-item__meta">
+                  <span>{w.name}</span>
+                  <span className="cat">{w.cat}</span>
+                </div>
               </div>
-              <div className="channels">
-                <a className="channel" href="https://www.youtube.com/@lastcloud" target="_blank" rel="noreferrer">
-                  YouTube<span className="channel__arr">-&gt;</span>
-                </a>
-                <a className="channel" href="https://www.instagram.com/lastcloud_official/" target="_blank" rel="noreferrer">
-                  Instagram<span className="channel__arr">-&gt;</span>
-                </a>
-              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 04 — CHANNELS */}
+        <section className="section">
+          <div className="section__head reveal">
+            <span className="section__num">04 — Channels</span>
+          </div>
+          <div className="reveal">
+            <div className="stat">
+              3,388,875<small>Total Views</small>
+            </div>
+            <div className="channels">
+              <a className="channel" href="https://www.youtube.com/@lastcloud" target="_blank" rel="noreferrer">
+                YouTube <span className="arr">→</span>
+              </a>
+              <a className="channel" href="https://www.instagram.com/lastcloud_official/" target="_blank" rel="noreferrer">
+                Instagram <span className="arr">→</span>
+              </a>
             </div>
           </div>
         </section>
-        */}
+      </main>
 
-        {/* FOOTER */}
-        <footer className="footer">
-          <h2>Contact</h2>
-          <div className="links">
-            <a href="mailto:jhy0219@gmail.com">Email</a>
-            <a href="https://www.instagram.com/lastcloud_official/" target="_blank" rel="noreferrer">Instagram</a>
+      {/* FOOTER */}
+      <footer className="footer wrap" id="contact">
+        <div className="reveal">
+          <h2 className="footer__big">Let&apos;s build<br />what&apos;s next.</h2>
+          <div className="footer__row">
+            <div className="footer__links">
+              <a href="mailto:jhy0219@gmail.com">Email</a>
+              <a href="https://www.instagram.com/lastcloud_official/" target="_blank" rel="noreferrer">Instagram</a>
+            </div>
+            <p className="footer__copy">© 2026 lastcloud</p>
           </div>
-          <p className="footer__copy">© 2026 lastcloud</p>
-        </footer>
-      </div>
-
-      <WorkOverlay open={workOpen} onClose={closeWork} />
+        </div>
+      </footer>
     </>
   );
 }

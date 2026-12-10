@@ -103,6 +103,7 @@ export default function LastcloudScene({ pausedRef }: { pausedRef?: { current: b
     // logo's own ultra-glossy glass: see-through body, bright colorful edges
     const logoMaterial = material.clone();
     logoMaterial.opacity = 1;
+    logoMaterial.transmission = 1;
     logoMaterial.roughness = 0.0;
     logoMaterial.thickness = 1.2;
     logoMaterial.dispersion = 11;
