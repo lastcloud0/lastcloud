@@ -7,10 +7,10 @@ const GradientOrb = dynamic(() => import("@/components/GradientOrb"), { ssr: fal
 
 const WORK = [
   { img: "/work/1.jpg", name: "Pledis Keyring", cat: "BX" },
-  { img: "", name: "QLO App", cat: "UX" },
-  { img: "", name: "Lazy Night", cat: "UI" },
-  { img: "", name: "Dorco", cat: "BX" },
-  { img: "", name: "Kolon Mall", cat: "Motion" },
+  { img: "/work/2.jpg", name: "QLO App", cat: "UX" },
+  { img: "/work/3.jpg", name: "Lazy Night", cat: "UI" },
+  { img: "/work/4.jpg", name: "Dorco", cat: "BX" },
+  { img: "/work/5.jpg", name: "Kolon Mall", cat: "Motion" },
   { img: "", name: "Current Exhibition", cat: "Web" },
 ];
 
