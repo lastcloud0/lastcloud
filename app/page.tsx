@@ -50,7 +50,6 @@ export default function Home() {
         {/* HERO */}
         <section className="hero">
           <div className="reveal">
-            <p className="hero__kicker">AI · Design · Creative Technology</p>
             <h1 className="hero__title">
               Beyond<br />the <span className="thin">Clouds</span>
             </h1>
@@ -63,11 +62,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 01 — ABOUT */}
-        <section className="section">
-          <div className="section__head reveal">
-            <span className="section__num">01 — Index</span>
-          </div>
+        {/* ABOUT */}
+        <section className="section about">
           <div className="cols reveal">
             <span className="label">About</span>
             <div>
@@ -85,7 +81,6 @@ export default function Home() {
         {/* 02 — OMNI */}
         <section className="section" id="omni">
           <div className="section__head reveal">
-            <span className="section__num">02 — OMNI</span>
             <h2 className="section__title">Your Universal<br />AI Assistant</h2>
           </div>
           <div className="omni reveal">
@@ -107,7 +102,6 @@ export default function Home() {
         {/* 03 — WORK */}
         <section className="section" id="work">
           <div className="section__head reveal">
-            <span className="section__num">03 — Work</span>
             <h2 className="section__title">Selected Work</h2>
           </div>
           <div className="work-grid reveal">
@@ -134,11 +128,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 04 — CHANNELS */}
+        {/* CHANNELS */}
         <section className="section">
-          <div className="section__head reveal">
-            <span className="section__num">04 — Channels</span>
-          </div>
           <div className="reveal">
             <div className="stat">
               3,388,875<small>Total Views</small>
