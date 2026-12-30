@@ -71,8 +71,8 @@ export default function Home() {
                 흩어진 아이디어를, <span className="muted">하나의 형태로.</span>
               </p>
               <p className="body">
-                AI 프로덕트, 디자인, 영상 — 서로 다른 작업들을 한 곳에 모아 경험으로 연결합니다.
-                만들고, 잇고, 보여주는 모든 과정을 직접 설계합니다.
+                AI 프로덕트, 디자인, 영상. 서로 다른 작업을 한 곳에 모아
+                기획부터 완성까지 직접 설계합니다.
               </p>
             </div>
           </div>
@@ -89,8 +89,8 @@ export default function Home() {
             </div>
             <div>
               <p className="body" style={{ maxWidth: "46ch", fontSize: "1.15rem" }}>
-                OMNI는 더 직관적인 AI 경험을 위해 설계된 멀티모달 AI 비서입니다.
-                Vision과 Chat, 여러 AI 기능을 하나의 입구로 모았습니다.
+                OMNI는 Vision과 Chat 등 여러 AI 기능을 하나의 입구로 모은
+                멀티모달 AI 비서입니다.
               </p>
               <a className="linkbtn" href="https://omni-teal.vercel.app/" target="_blank" rel="noreferrer">
                 Open OMNI <span className="arr">→</span>
